@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Pets | PetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <div class="logo-text">
+                Pet<span>Care</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-menu">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="pets.html" class="nav-link active">
+                <i class="fa-solid fa-paw"></i>
+                Available Pets
+            </a>
+
+            <a href="register-pet.html" class="nav-link">
+                <i class="fa-solid fa-circle-plus"></i>
+                Register Pet
+            </a>
+
+            <a href="adoption.html" class="nav-link">
+                <i class="fa-solid fa-heart"></i>
+                Adoption
+            </a>
+
+            <a href="contact.html" class="nav-link">
+                <i class="fa-solid fa-envelope"></i>
+                Contact
+            </a>
+
+        </nav>
+
+
+        <a href="adoption.html" class="nav-action">
+            Adopt Now
+            <i class="fa-solid fa-heart"></i>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-hero">
+
+    <div class="page-hero-content">
+
+        <span class="section-tag">
+            <i class="fa-solid fa-paw"></i>
+            FIND YOUR COMPANION
+        </span>
+
+        <h1>
+            Available <span>Pets</span>
+        </h1>
+
+        <p>
+            Meet adorable pets who are waiting
+            for their forever homes.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PET SECTION -->
+
+<main class="pets-page">
+
+    <div class="section-container">
+
+
+        <!-- PHASE 2: HTTP GET SEARCH -->
+        <form class="server-search" action="PetSearchServlet" method="GET">
+            <div class="server-search-title">
+                <span><i class="fa-solid fa-server"></i> Server Search</span>
+            </div>
+            <div class="server-search-row">
+                <input type="text" name="pet" placeholder="Enter a pet name, e.g. Buddy" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search on Server
+                </button>
+            </div>
+        </form>
+
+        <!-- SEARCH/FILTER -->
+
+        <div class="pet-filter">
+
+            <select id="animalFilter">
+
+                <option value="all">
+                    All Animals
+                </option>
+
+                <option value="dog">
+                    Dogs
+                </option>
+
+                <option value="cat">
+                    Cats
+                </option>
+
+                <option value="rabbit">
+                    Rabbits
+                </option>
+
+                <option value="bird">
+                    Birds
+                </option>
+
+            </select>
+
+
+            <select id="genderFilter">
+
+                <option value="all">
+                    Gender
+                </option>
+
+                <option value="male">
+                    Male
+                </option>
+
+                <option value="female">
+                    Female
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- PET GRID -->
+
+        <div class="pet-grid" id="petGrid">
+
+
+            <!-- BUDDY -->
+
+            <article class="pet-card"
+                     data-animal="dog"
+                     data-gender="male"
+                     data-name="buddy"
+                     data-breed="golden retriever">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85"
+                        alt="Buddy the Golden Retriever">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Buddy to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Buddy</h3>
+
+                            <p>Golden Retriever</p>
+
+                        </div>
+
+                        <span class="pet-gender male">
+                            <i class="fa-solid fa-mars"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            2 Years
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bangalore
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Buddy
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- LUNA -->
+
+            <article class="pet-card"
+                     data-animal="cat"
+                     data-gender="female"
+                     data-name="luna"
+                     data-breed="persian cat">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=85"
+                        alt="Luna the Persian Cat">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Luna to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Luna</h3>
+
+                            <p>Persian Cat</p>
+
+                        </div>
+
+                        <span class="pet-gender female">
+                            <i class="fa-solid fa-venus"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            1 Year
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Mysore
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Luna
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- MAX -->
+
+            <article class="pet-card"
+                     data-animal="dog"
+                     data-gender="male"
+                     data-name="max"
+                     data-breed="labrador">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=700&q=85"
+                        alt="Max the Labrador">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Max to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Max</h3>
+
+                            <p>Labrador</p>
+
+                        </div>
+
+                        <span class="pet-gender male">
+                            <i class="fa-solid fa-mars"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            3 Years
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bangalore
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Max
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- DAISY -->
+
+            <article class="pet-card"
+                     data-animal="rabbit"
+                     data-gender="female"
+                     data-name="daisy"
+                     data-breed="white rabbit">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=85"
+                        alt="Daisy the Rabbit">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Daisy to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Daisy</h3>
+
+                            <p>White Rabbit</p>
+
+                        </div>
+
+                        <span class="pet-gender female">
+                            <i class="fa-solid fa-venus"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            8 Months
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Hubli
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Daisy
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- COCO -->
+
+            <article class="pet-card"
+                     data-animal="cat"
+                     data-gender="female"
+                     data-name="coco"
+                     data-breed="indian shorthair">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=700&q=85"
+                        alt="Coco the Cat">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Coco to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Coco</h3>
+
+                            <p>Indian Shorthair</p>
+
+                        </div>
+
+                        <span class="pet-gender female">
+                            <i class="fa-solid fa-venus"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            2 Years
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Tumkur
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Coco
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ROCKY -->
+
+            <article class="pet-card"
+                     data-animal="dog"
+                     data-gender="male"
+                     data-name="rocky"
+                     data-breed="german shepherd">
+
+                <div class="pet-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1567752881298-894bb81f9379?auto=format&fit=crop&w=700&q=85"
+                        alt="Rocky the German Shepherd">
+
+                    <span class="pet-status">
+                        Available
+                    </span>
+
+                    <button class="favorite-btn"
+                            aria-label="Add Rocky to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card-content">
+
+                    <div class="pet-card-title">
+
+                        <div>
+
+                            <h3>Rocky</h3>
+
+                            <p>German Shepherd</p>
+
+                        </div>
+
+                        <span class="pet-gender male">
+                            <i class="fa-solid fa-mars"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="pet-details">
+
+                        <span>
+                            <i class="fa-solid fa-cake-candles"></i>
+                            4 Years
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bangalore
+                        </span>
+
+                    </div>
+
+
+                    <a href="adoption.html"
+                       class="pet-adopt-btn">
+
+                        Adopt Rocky
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div id="noPetsMessage"
+             class="no-pets-message">
+
+            <i class="fa-solid fa-paw"></i>
+
+            <h3>No pets found</h3>
+
+            <p>
+                Try changing your search or filter.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 PetCare — Pet Adoption Management System
+        </p>
+
+        <p>
+            Phase 1 • Available Pets
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

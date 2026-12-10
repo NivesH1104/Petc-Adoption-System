@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Pet | PetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+#formSuccess {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    background: white;
+    padding: 35px 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    min-width: 400px;
+}
+
+#formSuccess i {
+    font-size: 55px;
+    color: #4a8768;
+    margin-bottom: 15px;
+}
+
+#formSuccess strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+#formSuccess p {
+    margin: 0;
+    color: #666;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <div class="logo-text">
+                Pet<span>Care</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-menu">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="pets.html" class="nav-link">
+                <i class="fa-solid fa-paw"></i>
+                Available Pets
+            </a>
+
+            <a href="register-pet.html" class="nav-link active">
+                <i class="fa-solid fa-circle-plus"></i>
+                Register Pet
+            </a>
+
+            <a href="adoption.html" class="nav-link">
+                <i class="fa-solid fa-heart"></i>
+                Adoption
+            </a>
+
+            <a href="contact.html" class="nav-link">
+                <i class="fa-solid fa-envelope"></i>
+                Contact
+            </a>
+
+        </nav>
+
+
+        <a href="pets.html" class="nav-action">
+            View Pets
+            <i class="fa-solid fa-paw"></i>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-hero">
+
+    <div class="page-hero-content">
+
+        <span class="section-tag">
+            <i class="fa-solid fa-file-circle-plus"></i>
+            PET REGISTRATION
+        </span>
+
+        <h1>
+            Register a <span>Pet</span>
+        </h1>
+
+        <p>
+            Add a pet to our adoption platform
+            and help them find a loving family.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FORM -->
+
+<main class="form-page">
+
+    <div class="form-container">
+
+
+        <div class="form-intro">
+
+            <div class="form-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <h2>Pet Information</h2>
+
+            <p>
+                Please provide accurate information
+                about the pet.
+            </p>
+
+        </div>
+
+
+        <!-- POPUP ADDED HERE -->
+
+        <form id="petRegistrationForm"
+              class="modern-form"
+              action="RegisterPetServlet"
+              method="POST"
+              onsubmit="alert('🐾 Pet Registered Successfully!');">
+
+
+            <!-- BASIC INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>01</span>
+
+                    <div>
+                        <h3>Basic Information</h3>
+                        <p>Tell us about the pet</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="petName">
+                            Pet Name
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-paw"></i>
+
+                            <input
+                                type="text"
+                                id="petName"
+                                name="petName"
+                                placeholder="Enter pet name"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="animalType">
+                            Animal Type
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-dog"></i>
+
+                            <select id="animalType"
+                                    name="animalType"
+                                    required>
+
+                                <option value="">
+                                    Select animal type
+                                </option>
+
+                                <option value="Dog">
+                                    Dog
+                                </option>
+
+                                <option value="Cat">
+                                    Cat
+                                </option>
+
+                                <option value="Rabbit">
+                                    Rabbit
+                                </option>
+
+                                <option value="Bird">
+                                    Bird
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="breed">
+                            Breed
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-dna"></i>
+
+                            <input
+                                type="text"
+                                id="breed"
+                                name="breed"
+                                placeholder="e.g. Labrador"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-cake-candles"></i>
+
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="0"
+                                max="30"
+                                placeholder="Age in years"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-venus-mars"></i>
+
+                            <select id="gender"
+                                    name="gender"
+                                    required>
+
+                                <option value="">
+                                    Select gender
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="color">
+                            Color
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-palette"></i>
+
+                            <input
+                                type="text"
+                                id="color"
+                                name="color"
+                                placeholder="e.g. Golden">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEALTH INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>02</span>
+
+                    <div>
+                        <h3>Health & Adoption</h3>
+                        <p>Provide current pet status</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="healthStatus">
+                            Health Status
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                            <select id="healthStatus"
+                                    name="healthStatus"
+                                    required>
+
+                                <option value="">
+                                    Select health status
+                                </option>
+
+                                <option value="Healthy">
+                                    Healthy
+                                </option>
+
+                                <option value="Vaccinated">
+                                    Vaccinated
+                                </option>
+
+                                <option value="Under Treatment">
+                                    Under Treatment
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="adoptionStatus">
+                            Adoption Status
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            <select id="adoptionStatus"
+                                    name="adoptionStatus"
+                                    required>
+
+                                <option value="">
+                                    Select status
+                                </option>
+
+                                <option value="Available">
+                                    Available
+                                </option>
+
+                                <option value="Pending">
+                                    Adoption Pending
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        Pet Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="Describe the pet's personality, habits and special requirements..."></textarea>
+
+                    <div class="character-count">
+                        <span id="descriptionCount">0</span>/500
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- OWNER INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>03</span>
+
+                    <div>
+                        <h3>Owner / Shelter Information</h3>
+                        <p>Contact information</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="ownerName">
+                            Owner / Shelter Name
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="ownerName"
+                                name="ownerName"
+                                placeholder="Enter name"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contactNumber">
+                            Contact Number
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input
+                                type="tel"
+                                id="contactNumber"
+                                name="contactNumber"
+                                inputmode="numeric"
+                                maxlength="10"
+                                pattern="[0-9]{10}"
+                                title="Enter exactly 10 digits."
+                                placeholder="Enter 10-digit number"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="location">
+                            Location
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="City / Location"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-actions">
+
+                <button type="reset"
+                        class="btn btn-secondary">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset Form
+
+                </button>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Register Pet
+
+                </button>
+
+            </div>
+
+
+            <div id="formSuccess"
+                 class="form-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+
+                    <strong>
+                        Pet Registered Successfully!
+                    </strong>
+
+                    <p>
+                        The pet information has been
+                        submitted successfully.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 PetCare — Pet Adoption Management System
+        </p>
+
+        <p>
+            Phase 1 • Pet Registration
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js?v=phone-validation"></script>
+
+</body>
+</html>

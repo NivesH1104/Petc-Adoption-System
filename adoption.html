@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adoption Request | PetCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+
+            <div class="logo-text">
+                Pet<span>Care</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-menu">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="pets.html" class="nav-link">
+                <i class="fa-solid fa-paw"></i>
+                Available Pets
+            </a>
+
+            <a href="register-pet.html" class="nav-link">
+                <i class="fa-solid fa-circle-plus"></i>
+                Register Pet
+            </a>
+
+            <a href="adoption.html" class="nav-link active">
+                <i class="fa-solid fa-heart"></i>
+                Adoption
+            </a>
+
+            <a href="contact.html" class="nav-link">
+                <i class="fa-solid fa-envelope"></i>
+                Contact
+            </a>
+
+        </nav>
+
+
+        <a href="pets.html" class="nav-action">
+
+            <i class="fa-solid fa-paw"></i>
+
+            Browse Pets
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-hero">
+
+    <div class="page-hero-content">
+
+        <span class="section-tag">
+
+            <i class="fa-solid fa-heart"></i>
+
+            START YOUR JOURNEY
+
+        </span>
+
+        <h1>
+            Adoption <span>Request</span>
+        </h1>
+
+        <p>
+            Take the first step towards welcoming
+            a new companion into your family.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ADOPTION FORM -->
+
+<main class="form-page">
+
+    <div class="form-container">
+
+
+        <div class="form-intro">
+
+            <div class="form-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <h2>Adopter Information</h2>
+
+            <p>
+                Please complete the form to submit
+                your adoption request.
+            </p>
+
+        </div>
+
+
+        <form id="adoptionForm"
+              class="modern-form"
+              action="AdoptionServlet"
+              method="POST">
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>01</span>
+
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Tell us about yourself</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="adopterName">
+                            Full Name
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="adopterName"
+                                name="adopterName"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                inputmode="numeric"
+                                maxlength="10"
+                                pattern="[0-9]{10}"
+                                title="Enter exactly 10 digits."
+                                placeholder="Enter 10-digit number"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Enter your city"
+                                required>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="address">
+                            Full Address
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper textarea-wrapper">
+
+                            <i class="fa-solid fa-house"></i>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="4"
+                                placeholder="Enter your complete address"
+                                required></textarea>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PET INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>02</span>
+
+                    <div>
+                        <h3>Pet Selection</h3>
+                        <p>Choose the pet you want to adopt</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="selectedPet">
+                            Select Pet
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-paw"></i>
+
+                            <select id="selectedPet"
+                                    name="selectedPet"
+                                    required>
+
+                                <option value="">
+                                    Choose a pet
+                                </option>
+
+                                <option value="Buddy">
+                                    Buddy — Golden Retriever
+                                </option>
+
+                                <option value="Luna">
+                                    Luna — Persian Cat
+                                </option>
+
+                                <option value="Max">
+                                    Max — Labrador
+                                </option>
+
+                                <option value="Daisy">
+                                    Daisy — White Rabbit
+                                </option>
+
+                                <option value="Coco">
+                                    Coco — Indian Shorthair
+                                </option>
+
+                                <option value="Rocky">
+                                    Rocky — German Shepherd
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="homeType">
+                            Home Type
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-house"></i>
+
+                            <select id="homeType"
+                                    name="homeType"
+                                    required>
+
+                                <option value="">
+                                    Select home type
+                                </option>
+
+                                <option value="Apartment">
+                                    Apartment
+                                </option>
+
+                                <option value="Independent House">
+                                    Independent House
+                                </option>
+
+                                <option value="Farm House">
+                                    Farm House
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <small class="error-message"></small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADOPTION DETAILS -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+
+                    <span>03</span>
+
+                    <div>
+                        <h3>Adoption Details</h3>
+                        <p>Help us understand your plans</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="reason">
+                        Why do you want to adopt this pet?
+                        <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="reason"
+                        name="reason"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="Tell us why you would like to adopt this pet..."
+                        required></textarea>
+
+                    <div class="character-count">
+                        <span id="reasonCount">0</span>/500
+                    </div>
+
+                    <small class="error-message"></small>
+
+                </div>
+
+
+                <div class="checkbox-group">
+
+                    <label class="custom-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="agreement"
+                            required>
+
+                        <span class="checkmark"></span>
+
+                        <span>
+                            I confirm that the information provided
+                            is accurate and I am willing to provide
+                            a safe and loving home for the pet.
+                        </span>
+
+                    </label>
+
+                    <small class="error-message"></small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <button type="reset"
+                        class="btn btn-secondary">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Submit Adoption Request
+
+                </button>
+
+            </div>
+
+
+            <div id="adoptionSuccess"
+                 class="form-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+
+                    <strong>
+                        Adoption Request Submitted!
+                    </strong>
+
+                    <p>
+                        Thank you for choosing to give a pet
+                        a loving home.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 PetCare — Pet Adoption Management System
+        </p>
+
+        <p>
+            Phase 1 • Adoption Request
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js?v=phone-validation"></script>
+
+</body>
+</html>
