@@ -1,120 +1,94 @@
-# PetCare - Pet Adoption Management System (Phase 4)
+# PetCare: Pet Adoption Management System
+A pet adoption web application built with Java Servlets (Jakarta EE) and a vanilla HTML/CSS/JavaScript frontend. It lets users browse and filter pets, register new pets, submit adoption requests, get match recommendations, and contact the team. It deploys as a WAR on Apache Tomcat 10.1.
 
-This version integrates client-side data processing with the existing Java
-Servlet workflows.
+## Features
+- **Browse and filter pets** by name, animal type, breed, gender, status, and age group
+- **Register pets**, with new records appearing in the listing, summaries, and server search
+- **Adoption requests** validated server-side against shared pet availability; a successful adoption marks the pet as Adopted
+- **Adoption match analysis:** ranks available pets against optional preferences (animal, breed, age range, gender, location)
+- **Live summaries** by animal, gender, status, and average age
+- **Server-side search** through an HTTP GET servlet
+- **Contact form** with server-side validation and HTML-escaped output
+- **Duplicate-submission protection** for pet registration via idempotency keys
+- Success pages show an 8-second countdown that resets on user activity
 
-## Implemented requirements
+### Match scoring
+Recommendations use these weights: animal 40, breed 25, age 15, gender 10, location 10. Scores are normalized against only the preferences you specify and the pet data available for comparison. Recommendations are suggestions, not a guarantee of compatibility. Selecting a result fills the adoption form; only a successful adoption request changes availability.
 
-1. Searching and filtering the current pet catalog by name, animal, breed,
-   gender, status, and age group
-2. Calculating live pet summaries from catalog and registered pet records
-3. Registering pets and including them in listing, summary, and server search
-4. Validating and processing adoption requests against shared pet availability
-5. Processing contact form submissions with server-side validation
+## Tech Stack
+- Java 21
+- Jakarta Servlet API 6.0 (provided by Tomcat)
+- Apache Tomcat 10.1.x
+- Maven (WAR packaging)
+- HTML5, CSS3, JavaScript (ES6)
 
-## Project structure
-
-- `src/main/webapp/` - HTML, CSS and JavaScript frontend
-- `src/main/java/com/petcare/servlet/` - Java Servlets
-- `src/main/webapp/WEB-INF/web.xml` - web application configuration
-- `pom.xml` - Maven WAR configuration
+## Project Structure
+```
+petcare/
+├── src/main/java/com/petcare/servlet/   # Java servlets and in-memory data store
+├── src/main/webapp/                     # HTML pages, CSS, JavaScript
+│   └── WEB-INF/web.xml                  # Web application configuration
+├── pom.xml                              # Maven WAR configuration
+├── build-tomcat.bat                     # Compile, package, and deploy (no Maven needed)
+├── run-tomcat.bat                       # Build, then start Tomcat
+├── start-tomcat.ps1                     # Starts Tomcat and runs readiness checks
+└── runtime-validation-report.md         # Results of local build and runtime checks
+```
 
 ## Servlets
+| Servlet | Method | Purpose |
+|---|---|---|
+| `RegisterPetServlet` | POST, GET | POST registers a pet; GET returns registered pets as JSON |
+| `AdoptionServlet` | POST | Validates and processes adoption requests |
+| `ContactServlet` | POST | Validates and displays contact submissions |
+| `PetSearchServlet` | GET | Server-side pet search by name |
+| `AdoptionMatchServlet` | GET | Returns ranked match recommendations |
+| `SummaryServlet` | GET | Renders live pet summary statistics |
 
-- `RegisterPetServlet` - POST registrations; GET returns registered pet records as JSON
-- `AdoptionServlet` - POST
-- `ContactServlet` - POST
-- `PetSearchServlet` - GET
-- `AdoptionMatchServlet` - GET match recommendations from the shared pet store
-
-The Analyze page accepts optional animal, breed, age range, gender, and
-location preferences from the adoption form. It ranks available pets using
-40/25/15/10/10 point weights respectively and normalizes scores against only
-specified preferences with comparable pet data. Recommendations are not a
-guarantee of adoption compatibility. Selecting a result fills the existing
-adoption form; only a successful adoption request changes pet availability.
-
-Successful registration, adoption, and contact responses display an
-8-second inactivity countdown. Mouse, click, keyboard, or scroll activity
-resets it; failed submissions remain on their error response without an
-automatic redirect.
-
-## Pet listing data and storage
-
-The application loads the existing pet catalog into one in-memory store when
-the web application starts. Registrations and adoption status updates use that
-same store, so the listing, summaries, adoption choices, and server search see
-the same current records. Pet ages are averaged only when valid age data is
-available.
-
-This project does not use a database. The pet catalog state, registrations,
-adoption requests, and adopted statuses are held in memory and reset when the
-PetCare web application or Tomcat restarts. Contact messages are displayed in
-the response but are not retained.
-
-## Recommended software
-
-- JDK 21 LTS
+## Prerequisites
+- JDK 21
 - Apache Tomcat 10.1.x
-- Maven 3.9+ (optional but recommended)
-- VS Code
+- Maven 3.9+ (optional)
 
-## Run with Maven
+## Getting Started
+```bash
+git clone https://github.com/<your-username>/petcare-adoption-system.git
+cd petcare-adoption-system
+```
 
-Open a terminal in this project folder:
-
-```text
+### Option 1: Maven
+```bash
 mvn clean package
 ```
-
-The generated file will be:
-
-```text
-target/PetCare.war
+Copy `target/PetCare.war` into Tomcat's `webapps` folder, start Tomcat (`bin/startup.bat` on Windows, `bin/startup.sh` on Linux/macOS), then open:
 ```
-
-Copy `target/PetCare.war` into Tomcat's `webapps` folder.
-
-Start Tomcat with `bin/startup.bat` on Windows.
-
-Open:
-
-```text
 http://localhost:8080/PetCare/
 ```
 
-## Easiest Windows run (no Maven required)
+### Option 2: Windows without Maven
+1. Install JDK 21 and Apache Tomcat 10.1.x.
+2. Open `run-tomcat.bat` and update these two lines to match your machine:
 
-1. Install JDK 21 LTS and Apache Tomcat 10.1.x.
-2. Set the Tomcat folder once in Command Prompt, for example:
+   ```bat
+   set "JAVA_HOME=C:\Program Files\Java\jdk-21"
+   set "CATALINA_HOME=C:\path\to\apache-tomcat-10.1.x"
+   ```
+3. Run `run-tomcat.bat`.
 
-```bat
-set TOMCAT_HOME=C:\apache-tomcat-10.1.48
+The script compiles the servlets against Tomcat's Servlet API, builds `target/PetCare` and `target/PetCare.war`, deploys the app, starts Tomcat, verifies it responds, and opens the site in your browser.
+
+## HTTP Demonstration
+**GET:** on the Available Pets page, use Server Search, which sends:
 ```
-
-3. Double-click `run-tomcat.bat` (or run it from Command Prompt).
-4. Open `http://localhost:8080/PetCare/`.
-
-The batch file compiles the Servlets against Tomcat's Jakarta Servlet API, deploys the web application, starts Tomcat, and opens the website.
-It also refreshes `target/PetCare` and `target/PetCare.war` from the same
-compiled sources, so these build outputs do not retain an older version.
-
-## Run without Maven
-
-If you already have Tomcat 10.1, copy the complete `src/main/webapp` folder contents and compiled Servlet classes into a Tomcat web application named `PetCare`. The Servlet API is provided by Tomcat.
-
-## Phase 2 demonstration
-
-### GET
-
-From Available Pets, use **Server Search**. It sends:
-
-```text
-GET /PetSearchServlet?pet=Buddy
+GET /PetCare/PetSearchServlet?pet=Buddy
 ```
+**POST:** the Register Pet, Adoption, and Contact forms submit to `RegisterPetServlet`, `AdoptionServlet`, and `ContactServlet`. Each servlet reads fields with `request.getParameter(...)` and returns a dynamic HTML response.
 
-### POST
+## Data Storage
+This project does not use a database. The pet catalog (six seed pets), registrations, adoption requests, and adopted statuses are held in one shared in-memory store, so the listing, summaries, adoption options, and search always agree. All data resets when Tomcat or the PetCare application restarts. Contact messages are displayed in the response but not retained.
 
-The Register Pet, Adoption and Contact forms send POST requests to their respective Servlets.
-
-The Servlet reads the submitted fields using `request.getParameter(...)` and returns a dynamic HTML response.
+## Testing
+Local build, HTTP, browser, and restart checks are documented in `runtime-validation-report.md`. The repository does not yet include a persistent automated test suite.
+- No database; data is lost on restart
+- No authentication or user accounts
+- Contact messages are not stored
